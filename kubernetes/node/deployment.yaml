@@ -1,0 +1,40 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sigterm-node-default
+  labels:
+    environment: prd
+    app: sigterm-node-default
+  namespace: default
+spec:
+  revisionHistoryLimit: 10
+  strategy:
+    rollingUpdate:
+      maxSurge: 100%
+      maxUnavailable: 0
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app: sigterm-node-default    
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: "sigterm-node-default"
+    spec:
+      containers:
+        - name: sigterm-node-default
+          image: "poc-default-node:1.0.0"
+          imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: "0.5"
+              memory: 200Mi
+            limits:
+              cpu: "0.7"
+              memory: 500Mi
+          ports:
+            - containerPort: 8080
+              name: tcp
+              protocol: TCP

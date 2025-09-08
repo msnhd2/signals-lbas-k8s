@@ -1,0 +1,17 @@
+FROM node:20-alpine
+WORKDIR /app
+
+# Copia todos os arquivos que começam com package e tem extensão .json para o diretório definido acima
+COPY package*.json ./
+
+# Instala todas as dependências declaradas no package.json
+RUN npm install
+
+# Copiar os arquivos necessários do estágio de construção
+COPY main2.js .
+
+# Expoe a porta na qual o aplicativo será executado
+EXPOSE 8080
+
+# Definir o comando de inicialização
+ENTRYPOINT ["node", "main.js"]
